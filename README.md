@@ -1,6 +1,10 @@
 # 倡利企業 LINE 電子名片
 
 - 網站：https://ssmallican-eng.github.io/changli-card/
+- LINE 分享入口：https://liff.line.me/2013515185-GmJlepyL?share=1
+- LINE Developers：提供者「倡利企業有限公司」→ LINE Login 頻道「倡利電子名片」（2013515185）→ LIFF。
+  Size 是 Full，Scope 只有 `openid`，Endpoint URL 是上面的網站網址。分享功能要在 LIFF 分頁啟用 shareTargetPicker。
+- 頻道是 Developing 時，只有頻道的管理員和測試者能用分享。切成 Published 之後所有人都能用，但不能改回來。
 - 放在 GitHub Pages：`ssmallican-eng/changli-card` 的 `main` 分支根目錄。沒有建置步驟，檔案更新後會自動重新發布。
 
 ## 檔案

@@ -1,7 +1,7 @@
 // 名片的唯一資料來源：網頁預覽和 LINE Flex Message 都從這裡產生。
 // 這個檔案會公開，不可放 Channel Secret 或任何金鑰。
 window.CARD_DATA = {
-  liffId: "",   // LINE LIFF ID，例如 1234567890-AbcdEfgh
+  liffId: "2013515185-GmJlepyL",   // LINE LIFF ID，例如 1234567890-AbcdEfgh
   siteUrl: "https://ssmallican-eng.github.io/changli-card/",  // 正式網址，結尾要有 /
   altText: "倡利企業有限公司 電子名片",
   color: "#0B5D34",
