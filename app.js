@@ -72,6 +72,9 @@
     document.getElementById("cards").appendChild(card);
   });
 
+  function code(err) {
+    return "（錯誤：" + ((err && (err.code || err.message)) || "不明") + "）";
+  }
   function offerCopy(text) {
     say(text);
     copyBtn.hidden = false;
@@ -118,20 +121,23 @@
       });
     }).catch(function (err) {
       console.error(err);
-      offerCopy("分享沒有成功。請重新整理再試，或複製網址貼給朋友。");
+      offerCopy("分享沒有成功。請重新整理再試，或複製網址貼給朋友。" + code(err));
     }).then(function () { shareBtn.disabled = false; });
   }
 
   shareBtn.addEventListener("click", share);
   // LIFF 會在 init 時還原網址參數，所以要等 init 完成後才判斷。
   ready.then(function () {
-    if (new URLSearchParams(location.search).get("share") === "1" && liff.isLoggedIn()) {
+    if (new URLSearchParams(location.search).get("share") !== "1") return;
+    if (!liff.isLoggedIn()) {
+      say("請按下面的「分享到 LINE」，登入後選擇好友。");
+    } else {
       // 先拿掉參數，重新整理時才不會又跳出分享畫面。
       history.replaceState(null, "", location.pathname);
       share();
     }
   }).catch(function (err) {
     console.error(err);
-    offerCopy("LINE 功能載入失敗。請重新整理，或複製網址貼給朋友。");
+    offerCopy("LINE 功能載入失敗。請重新整理，或複製網址貼給朋友。" + code(err));
   });
 })();
